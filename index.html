@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intercambio Navideño</title>
+</head>
+<body>
+    <h1>🎄 Intercambio Navideño 🎄</h1>
+    <p id="saludo">¡Hola!</p>
+
+    <button id="boton">Ver a quién le regalo 🎁</button>
+
+    <p id="resultado"></p>
+
+    <script>
+        const boton = document.getElementById("boton");
+        const resultado = document.getElementById("resultado");
+
+        boton.addEventListener("click", function () {
+            resultado.textContent = "Te toca regalarle a: ✨ Sorpresa ✨";
+            boton.style.display = "none";
+        });
+    </script>
+</body>
+</html>
