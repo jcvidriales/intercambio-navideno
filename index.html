@@ -47,11 +47,27 @@
     <p id="resultado"></p>
 
     <script>
+                // 1. Leer los datos del enlace
+        const datos = new URLSearchParams(window.location.search);
+        const de = datos.get("de");
+        const para = datos.get("para");
+
+        // 2. Buscar los elementos de la página
+        const saludo = document.getElementById("saludo");
         const boton = document.getElementById("boton");
         const resultado = document.getElementById("resultado");
 
+                // 3. Si el enlace no trae datos, avisar y no mostrar el botón
+        if (!de || !para) {
+            saludo.textContent = "Este enlace no es válido. Pídele tu enlace a JC 🎅";
+            boton.style.display = "none";
+        } else {
+            saludo.textContent = `¡Hola, ${de}!`;
+        }
+
+        // 4. Al dar click, mostrar a quién le toca
         boton.addEventListener("click", function () {
-            resultado.textContent = "Te toca regalarle a: ✨ Sorpresa ✨";
+            resultado.textContent = `Te toca regalarle a: ${para} 🎁`;
             boton.style.display = "none";
         });
     </script>
