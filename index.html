@@ -47,25 +47,39 @@
     <p id="resultado"></p>
 
     <script>
-                // 1. Leer los datos del enlace
-        const datos = new URLSearchParams(window.location.search);
-        const de = datos.get("de");
-        const para = datos.get("para");
+                // 1. Convertir el código del enlace de vuelta a texto
+        function decodificar(codigo) {
+            try {
+                const base64 = codigo.replace(/-/g, "+").replace(/_/g, "/");
+                const bytes = Uint8Array.from(atob(base64), (letra) => letra.charCodeAt(0));
+                return new TextDecoder().decode(bytes);
+            } catch (error) {
+                return null;
+            }
+        }
 
-        // 2. Buscar los elementos de la página
+        // 2. Leer el código del enlace y separar los dos nombres
+        const datos = new URLSearchParams(window.location.search);
+        const codigo = datos.get("c");
+        const texto = codigo ? decodificar(codigo) : null;
+        const partes = texto ? texto.split("|") : [];
+        const de = partes[0];
+        const para = partes[1];
+
+        // 3. Buscar los elementos de la página
         const saludo = document.getElementById("saludo");
         const boton = document.getElementById("boton");
         const resultado = document.getElementById("resultado");
 
-                // 3. Si el enlace no trae datos, avisar y no mostrar el botón
-        if (!de || !para) {
+        // 4. Si el código no es válido, avisar y no mostrar el botón
+        if (partes.length !== 2 || !de || !para) {
             saludo.textContent = "Este enlace no es válido. Pídele tu enlace a JC 🎅";
             boton.style.display = "none";
         } else {
             saludo.textContent = `¡Hola, ${de}!`;
         }
 
-        // 4. Al dar click, mostrar a quién le toca
+        // 5. Al dar click, mostrar a quién le toca
         boton.addEventListener("click", function () {
             resultado.textContent = `Te toca regalarle a: ${para} 🎁`;
             boton.style.display = "none";
