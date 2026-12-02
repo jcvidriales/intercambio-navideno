@@ -37,3 +37,28 @@ while (!esValido(circulo)) {
 }
 
 console.log(`✅ Sorteo válido encontrado en ${intentos} intentos`);
+
+// 5. Guardar a quien le regala cada persona
+const asignaciones = {};
+
+for (let i = 0; i < circulo.length; i++) {
+    const daRegalo = circulo[i];
+    const recibeRegalo = circulo[(i + 1) % circulo.length];
+    asignaciones[daRegalo.nombre] = recibeRegalo.nombre;
+} 
+
+// 6. Convertir "de|para" en un código para el enlace
+function codificar(de, para) {
+        return Buffer.from(`${de}|${para}`).toString("base64url");
+}
+
+// 7. Imprimir un enlace por persona, en el orden de la lista original
+const URL_PAGINA = "https://jcvidriales.github.io/intercambio-navideno/";
+
+console.log("\n🎁 Enlaces paramandar por Whatsapp:\n");
+
+for (const persona of participantes) {
+    const para = asignaciones[persona.nombre];
+    const enlace = `${URL_PAGINA}?c=${codificar(persona.nombre, para)}`;
+    console.log(`${persona.nombre}: ${enlace}`);
+}
