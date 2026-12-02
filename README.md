@@ -4,7 +4,7 @@ A web app for running a family Christmas gift exchange ("Secret Santa"). It draw
 
 **[▶ Live demo](https://jcvidriales.github.io/intercambio-navideno/?c=QW5hfEx1aXM)** (sample data: Ana → Luis)
 
-![Screenshot](docs/screenshot.png)
+![Screenshot](docs/screenshot.jpg)
 
 ## How It Works
 
@@ -67,7 +67,7 @@ intercambio-navideno/
 ├── sorteo.js                   # Draw logic and link generation
 ├── participantes.ejemplo.js    # Sample participants file
 ├── participantes.js            # Real participants (not committed)
-├── docs/screenshot.png         # Screenshot for this README
+├── docs/screenshot.jpg         # Screenshot for this README
 └── .gitignore                  # Keeps participantes.js out of the repository
 ```
 
