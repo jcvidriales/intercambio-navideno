@@ -55,7 +55,7 @@ function codificar(de, para) {
 // 7. Imprimir un enlace por persona, en el orden de la lista original
 const URL_PAGINA = "https://jcvidriales.github.io/intercambio-navideno/";
 
-console.log("\n🎁 Enlaces paramandar por Whatsapp:\n");
+console.log("\n🎁 Enlaces para mandar por WhatsApp:\n");
 
 for (const persona of participantes) {
     const para = asignaciones[persona.nombre];
