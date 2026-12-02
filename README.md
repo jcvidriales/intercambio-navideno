@@ -4,7 +4,7 @@ A web app for running a family Christmas gift exchange ("Secret Santa"). It draw
 
 **[▶ Live demo](https://jcvidriales.github.io/intercambio-navideno/?c=QW5hfEx1aXM)** (sample data: Ana → Luis)
 
-![Screenshot](docs/screenshot.jpg)
+<img src="docs/screenshot.jpg" alt="Screenshot" width="300">
 
 ## How It Works
 
