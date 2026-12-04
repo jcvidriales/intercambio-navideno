@@ -2,6 +2,8 @@
 
 A web app for running a family Christmas gift exchange ("Secret Santa"). It draws who gives a gift to whom, respects household rules, and sends each person a private link to reveal their result on their phone.
 
+✅ Used for a real family gift exchange with 10 participants across 6 households.
+
 **[▶ Live demo](https://jcvidriales.github.io/intercambio-navideno/?c=QW5hfEx1aXM)** (sample data: Ana → Luis)
 
 <img src="docs/screenshot.jpg" alt="Screenshot" width="300">
